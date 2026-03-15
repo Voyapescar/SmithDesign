@@ -58,14 +58,16 @@ function SplitText({ text, className, style, delay = 0, staggerDelay = 0.04 }) {
           initial={{ opacity: 0, y: '60%', skewY: 4 }}
           animate={{ opacity: 1, y: '0%', skewY: 0 }}
           transition={{
-            duration: 0.55,
-            delay: delay + i * staggerDelay,
-            ease: [0.16, 1, 0.3, 1],
+            opacity: { duration: 0.55, delay: delay + i * staggerDelay, ease: [0.16, 1, 0.3, 1] },
+            y: { duration: 0.55, delay: delay + i * staggerDelay, ease: [0.16, 1, 0.3, 1] },
+            skewY: { duration: 0.55, delay: delay + i * staggerDelay, ease: [0.16, 1, 0.3, 1] }
           }}
           className="inline-block"
           style={{ willChange: 'transform' }}
         >
-          {char === ' ' ? '\u00A0' : char}
+          <span className="text-stroke-animated">
+            {char === ' ' ? '\u00A0' : char}
+          </span>
         </motion.span>
       ))}
     </span>
@@ -105,8 +107,8 @@ function TypingText({ text, speedMs = 35, startDelay = 800, className }) {
       <motion.span
         animate={{ opacity: visibleChars >= text.length ? 0 : [1, 0, 1] }}
         transition={{ duration: 0.8, repeat: Infinity }}
-        className="inline-block w-1.5 h-[1em] bg-[#39d353] align-middle ml-1"
-        style={{ boxShadow: '0 0 8px #39d353' }}
+        className="inline-block w-1.5 h-[1em] bg-[#ccff00] align-middle ml-1"
+        style={{ boxShadow: '0 0 8px #ccff00' }}
       />
     </p>
   )
@@ -177,7 +179,7 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
-          background: 'radial-gradient(ellipse 60% 50% at 50% 60%, #39d35312 0%, transparent 70%)',
+          background: 'radial-gradient(ellipse 60% 50% at 50% 60%, #ccff0012 0%, transparent 70%)',
         }}
       />
 
@@ -186,7 +188,7 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
         initial={{ scaleX: 0, originX: 0 }}
         animate={{ scaleX: 1 }}
         transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#39d353]/40 to-transparent"
+        className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#ccff00]/40 to-transparent"
       />
 
       {/* ── Main content ─────────────────────────────────────── */}
@@ -201,17 +203,17 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
               initial={{ opacity: 0, x: -20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="inline-flex items-center gap-3 text-[#39d353] text-xs font-bold uppercase tracking-[0.3em] mb-8"
+              className="inline-flex items-center gap-3 text-[#ccff00] text-xs font-bold uppercase tracking-[0.3em] mb-8"
             >
-              <span className="w-8 h-px bg-[#39d353]" />
+              <span className="w-8 h-px bg-[#ccff00]" />
               Centro de Entrenamiento
             </motion.span>
 
             {/* Headline — large solid title in the site's base font */}
-            <h1 className="font-[var(--font-display)] text-[clamp(12rem,34vw,30rem)] font-extrabold leading-[0.74] tracking-tight uppercase overflow-hidden text-white">
+            <h1 className="font-[var(--font-display)] text-[clamp(3.5rem,10vw,6rem)] md:text-[clamp(4.5rem,7vw,7rem)] xl:text-[clamp(5rem,7vw,8rem)] font-extrabold leading-[1.1] pb-4 tracking-tight uppercase text-white">
               {lines.map((line, lineIdx) => {
                 return (
-                  <div key={lineIdx} className="overflow-hidden block">
+                  <div key={lineIdx} className="block pb-2">
                     <SplitText
                       text={line}
                       delay={0.2 + lineIdx * 0.15}
@@ -246,7 +248,7 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
             >
               {/* Global Title */}
               <div className="flex items-center gap-3 mb-6">
-                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#39d353]/20 shadow-[0_0_12px_rgba(57,211,83,0.3)] text-[#39d353] text-[11px] font-bold">
+                <span className="flex items-center justify-center w-6 h-6 rounded-full bg-[#ccff00]/20 shadow-[0_0_12px_rgba(57,211,83,0.3)] text-[#ccff00] text-[11px] font-bold">
                   i
                 </span>
                 <motion.h3
@@ -254,9 +256,9 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
                   animate={{
                     opacity: [0.88, 1, 0.88],
                     textShadow: [
-                      '0 0 8px #39d35388, 0 0 20px #39d35355',
-                      '0 0 12px #39d353bb, 0 0 30px #39d35388',
-                      '0 0 8px #39d35388, 0 0 20px #39d35355',
+                      '0 0 8px #ccff0088, 0 0 20px #ccff0055',
+                      '0 0 12px #ccff00bb, 0 0 30px #ccff0088',
+                      '0 0 8px #ccff0088, 0 0 20px #ccff0055',
                     ],
                   }}
                   transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
@@ -270,15 +272,15 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
                 {randomFacts.map((fact, i) => (
                   <motion.div
                     key={i}
-                    animate={{ 'box-shadow': ['0 0 4px #39d35333, inset 0 0 4px #39d35311', '0 0 14px #39d35366, inset 0 0 8px #39d35322', '0 0 4px #39d35333, inset 0 0 4px #39d35311'] }}
+                    animate={{ 'box-shadow': ['0 0 4px #ccff0033, inset 0 0 4px #ccff0011', '0 0 14px #ccff0066, inset 0 0 8px #ccff0022', '0 0 4px #ccff0033, inset 0 0 4px #ccff0011'] }}
                     transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-                    className="px-5 py-5 md:px-6 md:py-6 rounded-2xl bg-black/40 border border-[#39d353]/40 transition-all duration-300"
+                    className="px-5 py-5 md:px-6 md:py-6 rounded-2xl bg-black/40 border border-[#ccff00]/40 transition-all duration-300"
                   >
                     <TypingText
                       text={fact}
                       speedMs={35}
                       startDelay={1000}
-                      className="text-[#39d353]/90 drop-shadow-[0_0_4px_rgba(57,211,83,0.3)] text-[13px] md:text-base leading-relaxed font-semibold tracking-wide"
+                      className="text-[#ccff00]/90 drop-shadow-[0_0_4px_rgba(57,211,83,0.3)] text-[13px] md:text-base leading-relaxed font-semibold tracking-wide"
                     />
                   </motion.div>
                 ))}
@@ -301,7 +303,7 @@ export default function HeroSection({ content = {}, dataLoaded = true }) {
         <motion.div
           animate={{ y: [0, 10, 0] }}
           transition={{ repeat: Infinity, duration: 1.8, ease: 'easeInOut' }}
-          className="w-px h-10 bg-gradient-to-b from-[#39d353] to-transparent"
+          className="w-px h-10 bg-gradient-to-b from-[#ccff00] to-transparent"
         />
       </motion.div>
     </section>

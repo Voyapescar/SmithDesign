@@ -24,7 +24,7 @@ function ToastStack({ toasts }) {
             className={`flex items-center gap-3 px-5 py-3.5 rounded-xl text-sm font-medium shadow-2xl ${
               t.type === 'error'
                 ? 'bg-[#1a0505]/95 border border-red-500/25 text-red-300'
-                : 'bg-[#040f07]/95 border border-[#39d353]/25 text-[#39d353]'
+                : 'bg-[#040f07]/95 border border-[#ccff00]/25 text-[#ccff00]'
             }`}
           >
             {t.type === 'error' ? <XCircle size={15} /> : <CheckCircle2 size={15} />}
@@ -39,7 +39,7 @@ function ToastStack({ toasts }) {
 // ─── Shared input style ──────────────────────────────────
 const inputCls =
   'w-full bg-[#0d0d0d] border border-white/[0.08] rounded-xl px-4 py-3 text-white text-sm ' +
-  'placeholder-white/20 focus:outline-none focus:border-[#39d353]/60 transition-colors'
+  'placeholder-white/20 focus:outline-none focus:border-[#ccff00]/60 transition-colors'
 
 // ─── Field ───────────────────────────────────────────────
 function Field({ label, register, name, type = 'text', placeholder, rows, className = '' }) {
@@ -83,7 +83,7 @@ function SaveBtn({ saving, saved, label = 'Guardar', onClick }) {
       type={onClick ? 'button' : 'submit'}
       onClick={onClick}
       disabled={saving}
-      className="flex items-center gap-2 bg-[#39d353] text-black font-bold text-xs uppercase tracking-[0.15em] px-6 py-3 rounded-xl hover:bg-white transition-all disabled:opacity-40"
+      className="flex items-center gap-2 bg-[#ccff00] text-black font-bold text-xs uppercase tracking-[0.15em] px-6 py-3 rounded-xl hover:bg-white transition-all disabled:opacity-40"
     >
       {saving
         ? <Loader2 size={13} className="animate-spin" />
@@ -201,7 +201,7 @@ function BentoPanel({ toast }) {
           <div className="flex items-center justify-between">
             <span className="text-white/20 text-[10px] uppercase tracking-widest font-bold">
               #{svc.sort_order}
-              {saving === svc.id && <Loader2 size={10} className="text-[#39d353] animate-spin inline ml-2" />}
+              {saving === svc.id && <Loader2 size={10} className="text-[#ccff00] animate-spin inline ml-2" />}
             </span>
             <button onClick={() => remove(svc.id)} className="text-white/20 hover:text-red-400 transition-colors">
               <Trash2 size={14} />
@@ -250,7 +250,7 @@ function BentoPanel({ toast }) {
 
       <button
         onClick={add}
-        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all"
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#ccff00]/40 hover:text-[#ccff00] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all"
       >
         <Plus size={14} /> Añadir Servicio
       </button>
@@ -275,8 +275,8 @@ function PlanCard({ plan, saving, onUpdate, onUpdateFeatures, onRemove }) {
     <div className="bg-[#0d0d0d] rounded-2xl p-6 border border-white/[0.06] space-y-5">
       {/* Plan header */}
       <div className="flex items-center gap-3 pb-3 border-b border-white/[0.05]">
-        <span className="text-[#39d353] font-black text-sm uppercase tracking-widest flex-1">{plan.name}</span>
-        {saving === plan.id && <Loader2 size={14} className="text-[#39d353] animate-spin" />}
+        <span className="text-[#ccff00] font-black text-sm uppercase tracking-widest flex-1">{plan.name}</span>
+        {saving === plan.id && <Loader2 size={14} className="text-[#ccff00] animate-spin" />}
         <button onClick={() => onRemove(plan.id)} className="text-white/20 hover:text-red-400 transition-colors">
           <Trash2 size={14} />
         </button>
@@ -336,7 +336,7 @@ function PlanCard({ plan, saving, onUpdate, onUpdateFeatures, onRemove }) {
           <button
             type="button"
             onClick={addFeature}
-            className="flex items-center gap-2 text-white/25 hover:text-[#39d353] text-xs uppercase tracking-widest transition-colors py-2"
+            className="flex items-center gap-2 text-white/25 hover:text-[#ccff00] text-xs uppercase tracking-widest transition-colors py-2"
           >
             <Plus size={13} /> Añadir característica
           </button>
@@ -348,7 +348,7 @@ function PlanCard({ plan, saving, onUpdate, onUpdateFeatures, onRemove }) {
         <button
           type="button"
           onClick={() => onUpdate(plan.id, 'highlight_neon', !plan.highlight_neon)}
-          className={`w-10 h-5 rounded-full relative transition-colors flex-shrink-0 ${plan.highlight_neon ? 'bg-[#39d353]' : 'bg-white/10'}`}
+          className={`w-10 h-5 rounded-full relative transition-colors flex-shrink-0 ${plan.highlight_neon ? 'bg-[#ccff00]' : 'bg-white/10'}`}
           aria-checked={plan.highlight_neon}
           role="switch"
         >
@@ -423,7 +423,7 @@ function PlansPanel({ toast }) {
       ))}
       <button
         onClick={add}
-        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all"
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#ccff00]/40 hover:text-[#ccff00] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all"
       >
         <Plus size={14} /> Añadir Plan
       </button>
@@ -490,7 +490,7 @@ function SlideRow({ slide, onUpdate, onRemove, toast }) {
         }`}>
           <input type="file" accept="image/*" className="hidden" onChange={handleReplace} disabled={uploading} />
           {uploading
-            ? <Loader2 size={14} className="text-[#39d353] animate-spin" />
+            ? <Loader2 size={14} className="text-[#ccff00] animate-spin" />
             : <Upload size={14} className="text-white opacity-0 group-hover:opacity-100 transition-opacity" />
           }
         </label>
@@ -560,7 +560,7 @@ function CarouselPanel({ toast }) {
         type="button"
         onClick={add}
         disabled={adding}
-        className="flex items-center gap-2 border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-3.5 rounded-xl transition-all disabled:opacity-40"
+        className="flex items-center gap-2 border border-dashed border-white/10 text-white/30 hover:border-[#ccff00]/40 hover:text-[#ccff00] text-xs uppercase tracking-widest px-5 py-3.5 rounded-xl transition-all disabled:opacity-40"
       >
         {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Añadir slide
       </button>
@@ -637,7 +637,7 @@ function TeamMembersPanel({ toast }) {
           <div className="flex items-center justify-between">
             <span className="text-white/20 text-[10px] uppercase tracking-widest font-bold">
               #{member.sort_order}
-              {saving === member.id && <Loader2 size={10} className="text-[#39d353] animate-spin inline ml-2" />}
+              {saving === member.id && <Loader2 size={10} className="text-[#ccff00] animate-spin inline ml-2" />}
             </span>
             <button onClick={() => remove(member.id)} className="text-white/20 hover:text-red-400 transition-colors">
               <Trash2 size={14} />
@@ -655,7 +655,7 @@ function TeamMembersPanel({ toast }) {
               <label className={`absolute inset-0 rounded-xl flex items-center justify-center cursor-pointer transition-all ${uploading === member.id ? 'bg-black/60' : 'bg-black/0 hover:bg-black/50'}`}>
                 <input type="file" accept="image/*" className="hidden" disabled={uploading === member.id} onChange={e => { const f = e.target.files?.[0]; if (f) { handleImageUpload(member.id, f); e.target.value = '' } }} />
                 {uploading === member.id
-                  ? <Loader2 size={13} className="text-[#39d353] animate-spin" />
+                  ? <Loader2 size={13} className="text-[#ccff00] animate-spin" />
                   : <Upload size={13} className="text-white opacity-0 hover:opacity-100 transition-opacity" />
                 }
               </label>
@@ -689,7 +689,7 @@ function TeamMembersPanel({ toast }) {
       <button
         onClick={add}
         disabled={adding}
-        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all disabled:opacity-40"
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#ccff00]/40 hover:text-[#ccff00] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all disabled:opacity-40"
       >
         {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Añadir Profesional
       </button>
@@ -756,7 +756,7 @@ function SchedulesPanel({ toast }) {
       <button
         onClick={add}
         disabled={adding}
-        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all disabled:opacity-40"
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#ccff00]/40 hover:text-[#ccff00] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all disabled:opacity-40"
       >
         {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Añadir Horario
       </button>
@@ -777,7 +777,7 @@ function ScheduleRow({ sched, saving, onUpdate, onUpdateHours, onRemove }) {
       <div className="flex items-center justify-between">
         <span className="text-white/20 text-[10px] uppercase tracking-widest font-bold">
           #{sched.sort_order}
-          {saving === sched.id && <Loader2 size={10} className="text-[#39d353] animate-spin inline ml-2" />}
+          {saving === sched.id && <Loader2 size={10} className="text-[#ccff00] animate-spin inline ml-2" />}
         </span>
         <button onClick={() => onRemove(sched.id)} className="text-white/20 hover:text-red-400 transition-colors"><Trash2 size={14} /></button>
       </div>
@@ -802,7 +802,7 @@ function ScheduleRow({ sched, saving, onUpdate, onUpdateHours, onRemove }) {
               <button type="button" onClick={() => removeHour(i)} className="px-3 text-white/20 hover:text-red-400 transition-colors"><Trash2 size={13} /></button>
             </div>
           ))}
-          <button type="button" onClick={addHour} className="flex items-center gap-2 text-white/25 hover:text-[#39d353] text-xs uppercase tracking-widest transition-colors py-2">
+          <button type="button" onClick={addHour} className="flex items-center gap-2 text-white/25 hover:text-[#ccff00] text-xs uppercase tracking-widest transition-colors py-2">
             <Plus size={13} /> Añadir hora
           </button>
         </div>
@@ -812,7 +812,7 @@ function ScheduleRow({ sched, saving, onUpdate, onUpdateHours, onRemove }) {
         <button
           type="button"
           onClick={() => onUpdate(sched.id, 'is_special', !sched.is_special)}
-          className={`w-10 h-5 rounded-full relative transition-colors flex-shrink-0 ${sched.is_special ? 'bg-[#39d353]' : 'bg-white/10'}`}
+          className={`w-10 h-5 rounded-full relative transition-colors flex-shrink-0 ${sched.is_special ? 'bg-[#ccff00]' : 'bg-white/10'}`}
           aria-checked={sched.is_special}
           role="switch"
         >

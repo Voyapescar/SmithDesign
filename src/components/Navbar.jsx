@@ -11,7 +11,7 @@ const links = [
   { label: 'Horarios', href: '#horarios' },
 ]
 
-const NAV_HEIGHT = 88
+const NAV_HEIGHT = 80
 const HORIZONTAL_PANEL_INDEX = {
   '#nosotros': 0,
   '#plans': 1,
@@ -149,12 +149,12 @@ export default function Navbar() {
 
   const linkClass = (href) =>
     `relative text-[12px] font-semibold uppercase tracking-[0.16em] transition-colors duration-200 ${
-      activeHref === href ? 'text-[#39d353]' : 'text-white/75 hover:text-white'
+      activeHref === href ? 'text-[#ccff00]' : 'text-white/75 hover:text-white'
     }`
 
   const underlineClass = (href) =>
-    `absolute -bottom-1 left-0 h-px bg-[#39d353] transition-all duration-250 ${
-      activeHref === href ? 'w-full shadow-[0_0_10px_#39d353]' : 'w-0 group-hover:w-full'
+    `absolute -bottom-1 left-0 h-px bg-[#ccff00] transition-all duration-250 ${
+      activeHref === href ? 'w-full shadow-[0_0_10px_#ccff00]' : 'w-0 group-hover:w-full'
     }`
 
   return (
@@ -164,12 +164,12 @@ export default function Navbar() {
       className="fixed top-0 left-0 right-0 z-50"
     >
       <nav className={`w-full transition-all duration-300 ${navSurface}`}>
-        <div className="max-w-7xl mx-auto h-[104px] px-4 md:px-8 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto h-[80px] md:h-[104px] px-4 md:px-8 flex items-center justify-between gap-4">
           <a href="#hero" onClick={(event) => handleNavClick(event, '#hero')} className="flex items-center">
             <img
               src="/images/logosmithnuevo.png"
               alt="Smith Design"
-              className="h-24 w-auto object-contain drop-shadow-[0_0_8px_rgba(57,211,83,0.4)] hover:drop-shadow-[0_0_18px_rgba(57,211,83,0.9)] transition-all duration-300"
+              className="h-16 md:h-20 xl:h-24 w-auto object-contain drop-shadow-[0_0_8px_rgba(57,211,83,0.4)] hover:drop-shadow-[0_0_18px_rgba(57,211,83,0.9)] transition-all duration-300"
             />
           </a>
 
@@ -185,7 +185,7 @@ export default function Navbar() {
           </ul>
 
           <button
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-white/10 text-white/80 hover:text-white hover:border-white/20 transition-colors"
+            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg bg-[#080808] border border-white/15 text-white/80 hover:text-[#ccff00] hover:border-[#ccff00]/50 transition-colors shadow-sm"
             onClick={() => setOpen((prev) => !prev)}
             aria-label="Abrir menu"
             aria-expanded={open}
@@ -214,7 +214,7 @@ export default function Navbar() {
                   onClick={(event) => handleNavClick(event, href)}
                   className={`rounded-lg px-3 py-3 text-sm font-semibold uppercase tracking-[0.12em] transition-colors ${
                     activeHref === href
-                      ? 'text-[#39d353] bg-white/[0.03]'
+                      ? 'text-[#ccff00] bg-white/[0.03]'
                       : 'text-white/75 hover:text-white hover:bg-white/[0.03]'
                   }`}
                 >

@@ -107,7 +107,7 @@ export default function InstagramPanel() {
         <div className="relative rounded-3xl overflow-hidden bg-[#080808] border border-white/[0.05] shadow-[0_20px_70px_rgba(0,0,0,0.5)] min-h-[34rem]">
 
           {/* Header */}
-          <div className="px-5 pt-5 pb-4 border-b border-[#39d353]/15">
+          <div className="px-5 pt-5 pb-4 border-b border-[#ccff00]/15">
             <div className="flex items-center gap-3">
               {/* Avatar with IG ring */}
               <motion.a
@@ -134,7 +134,7 @@ export default function InstagramPanel() {
                   href={IG_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white font-bold text-base leading-tight truncate hover:text-[#39d353] transition-colors block"
+                  className="text-white font-bold text-base leading-tight truncate hover:text-[#ccff00] transition-colors block"
                 >
                   {IG_HANDLE}
                 </a>
@@ -143,9 +143,9 @@ export default function InstagramPanel() {
                   href={COACH_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 mt-0.5 hover:text-[#39d353] transition-colors"
+                  className="inline-flex items-center gap-1 mt-0.5 hover:text-[#ccff00] transition-colors"
                 >
-                  <span className="text-[#39d353] text-[10px] font-bold uppercase tracking-[0.18em]">Coach</span>
+                  <span className="text-[#ccff00] text-[10px] font-bold uppercase tracking-[0.18em]">Coach</span>
                   <span className="text-white/55 text-[10px] font-semibold">{COACH_HANDLE}</span>
                 </a>
                 <p className="text-white/45 text-xs mt-1 leading-snug">
@@ -160,7 +160,7 @@ export default function InstagramPanel() {
                     { val: 'Cañete', label: 'ubicación', icon: MapPin },
                   ].map(({ val, label, icon: Icon }) => (
                     <div key={label} className="flex items-center gap-1.5">
-                      {Icon ? <Icon size={12} className="text-[#39d353] opacity-90" /> : null}
+                      {Icon ? <Icon size={12} className="text-[#ccff00] opacity-90" /> : null}
                       <span className="text-white font-black text-xs">{val}</span>
                       <span className="text-white/30 text-[10px] ml-1">{label}</span>
                     </div>
@@ -207,7 +207,7 @@ export default function InstagramPanel() {
             <p className="text-white/35 text-[10px] uppercase tracking-[0.18em] mb-2">Comunidad activa</p>
             <div className="flex flex-wrap gap-2">
               {['Entrenamiento', 'Powerlifting', 'Disciplina'].map((tag) => (
-                <span key={tag} className="text-[10px] uppercase tracking-[0.14em] text-[#39d353] border border-[#39d353]/30 rounded-full px-2.5 py-1 bg-[#39d353]/10">
+                <span key={tag} className="text-[10px] uppercase tracking-[0.14em] text-[#ccff00] border border-[#ccff00]/30 rounded-full px-2.5 py-1 bg-[#ccff00]/10">
                   {tag}
                 </span>
               ))}
@@ -215,7 +215,7 @@ export default function InstagramPanel() {
           </div>
 
           {/* Bottom hashtag strip */}
-          <div className="px-5 pb-4 pt-1 flex items-center justify-center border-t border-[#39d353]/10">
+          <div className="px-5 pb-4 pt-1 flex items-center justify-center border-t border-[#ccff00]/10">
             <p className="text-white/20 text-[9px] uppercase tracking-[0.28em]">
               #smithdesign · #powerlifting · #entrenamiento
             </p>

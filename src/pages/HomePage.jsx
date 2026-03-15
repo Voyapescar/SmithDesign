@@ -11,7 +11,7 @@ import { MessageCircle } from 'lucide-react'
 // ─── About panel (used as one of the horizontal panels) ───
 function AboutPanel({ content, loading }) {
   return (
-    <section className="relative h-full min-h-screen w-full flex items-center overflow-hidden px-5 sm:px-8 md:px-16">
+    <section className="relative h-full min-h-screen w-full flex items-center overflow-hidden px-5 sm:px-8 md:px-16 py-24 pb-32 md:py-0 md:pb-0">
       {/* ── Background video ── */}
       <video
         autoPlay muted loop playsInline preload="none"
@@ -41,8 +41,8 @@ function AboutPanel({ content, loading }) {
               viewport={{ once: true }}
               transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             >
-              <span className="inline-flex items-center gap-3 text-[#39d353] text-xs font-bold uppercase tracking-[0.3em]">
-                <span className="w-6 h-px bg-[#39d353]" />
+              <span className="inline-flex items-center gap-3 text-[#ccff00] text-xs font-bold uppercase tracking-[0.3em]">
+                <span className="w-6 h-px bg-[#ccff00]" />
                 Nosotros
               </span>
               <h2 className="mt-4 text-[clamp(2.5rem,5vw,4.5rem)] font-black uppercase leading-[0.9] text-white">
@@ -56,7 +56,7 @@ function AboutPanel({ content, loading }) {
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.4 }}
-                className="mt-10 h-px bg-gradient-to-r from-[#39d353] via-[#39d353]/30 to-transparent max-w-xs"
+                className="mt-10 h-px bg-gradient-to-r from-[#ccff00] via-[#ccff00]/30 to-transparent max-w-xs"
               />
             </motion.div>
           )}
@@ -68,7 +68,7 @@ function AboutPanel({ content, loading }) {
           whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex-shrink-0 w-full max-w-[34rem] flex justify-center md:justify-end mt-6 md:mt-10"
+          className="flex-shrink-0 w-full max-w-[34rem] flex justify-center md:justify-end mt-16 md:mt-10"
         >
           <InstagramPanel />
         </motion.div>
@@ -92,7 +92,7 @@ function ProfessionalsSection({ members = [], loading }) {
   }
 
   return (
-    <section id="profesionales" className="relative h-full min-h-screen w-full px-6 py-12 md:px-12 md:py-16 flex items-center overflow-hidden">
+    <section id="profesionales" className="relative h-full min-h-screen w-full px-6 py-24 md:px-12 md:py-16 flex items-center overflow-hidden">
       <video
         autoPlay muted loop playsInline preload="none"
         className="absolute inset-0 w-full h-full object-cover object-center"
@@ -110,8 +110,8 @@ function ProfessionalsSection({ members = [], loading }) {
           transition={{ duration: 0.55 }}
           className="mb-10 md:mb-12 max-w-3xl"
         >
-          <span className="inline-flex items-center gap-3 text-[#39d353] text-xs font-bold uppercase tracking-[0.3em]">
-            <span className="w-6 h-px bg-[#39d353]" />
+          <span className="inline-flex items-center gap-3 text-[#ccff00] text-xs font-bold uppercase tracking-[0.3em]">
+            <span className="w-6 h-px bg-[#ccff00]" />
             Profesionales
           </span>
           <h2 className="mt-3 text-[clamp(2rem,5vw,4.5rem)] font-black uppercase leading-[0.9] text-white">
@@ -140,12 +140,12 @@ function ProfessionalsSection({ members = [], loading }) {
                 aria-hidden="true"
                 className="absolute w-[280%] aspect-square top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
                 style={{
-                  background: 'conic-gradient(from 0deg, transparent 42%, #39d35300 44%, #39d353 48%, #c8ffd2 50%, #39d353 52%, #39d35300 56%, transparent 58%)',
+                  background: 'conic-gradient(from 0deg, transparent 42%, #ccff0000 44%, #ccff00 48%, #e6ff80 50%, #ccff00 52%, #ccff0000 56%, transparent 58%)',
                   animation: `neon-border-rotate 2.8s linear infinite, ${['neon-seq-0', 'neon-seq-1', 'neon-seq-2'][i] ?? 'neon-seq-0'} 7.5s linear infinite`,
                 }}
               />
 
-              <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-[#39d353]/40 via-white/10 to-white/10 opacity-65 group-hover:opacity-100 transition-opacity duration-300" />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-[#ccff00]/40 via-white/10 to-white/10 opacity-65 group-hover:opacity-100 transition-opacity duration-300" />
 
               <div className="relative h-full min-h-[430px] rounded-[22px] border border-white/[0.06] bg-[#090909] overflow-hidden flex flex-col">
                 <div className="relative h-56 overflow-hidden">
@@ -154,13 +154,13 @@ function ProfessionalsSection({ members = [], loading }) {
                     : <div className="w-full h-full bg-[#111] flex items-center justify-center"><span className="text-5xl font-black text-white/10 uppercase">{person.name?.[0]}</span></div>
                   }
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
-                  <span className="absolute top-4 left-4 rounded-full border border-[#39d353]/40 bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#39d353]">
+                  <span className="absolute top-4 left-4 rounded-full border border-[#ccff00]/40 bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#ccff00]">
                     Elite Coach
                   </span>
                 </div>
 
                 <div className="p-6 flex-1 flex flex-col">
-                  <p className="text-[#39d353] text-[11px] font-bold uppercase tracking-[0.22em]">
+                  <p className="text-[#ccff00] text-[11px] font-bold uppercase tracking-[0.22em]">
                     {person.role}
                   </p>
                   <h3 className="mt-2 text-[1.65rem] leading-none font-black tracking-tight text-white">
@@ -172,7 +172,7 @@ function ProfessionalsSection({ members = [], loading }) {
 
                   <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between">
                     <span className="text-[10px] uppercase tracking-[0.18em] text-white/35">Disponibilidad</span>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#39d353]">{person.availability || 'Activa'}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#ccff00]">{person.availability || 'Activa'}</span>
                   </div>
                 </div>
               </div>
@@ -186,7 +186,7 @@ function ProfessionalsSection({ members = [], loading }) {
 
 function ScheduleSection({ schedules = [] }) {
   return (
-    <section id="horarios" className="relative h-full min-h-screen w-full px-6 py-12 md:px-12 md:py-16 flex items-center overflow-hidden">
+    <section id="horarios" className="relative h-full min-h-screen w-full px-6 py-24 md:px-12 md:py-16 flex items-center overflow-hidden">
       <video
         autoPlay muted loop playsInline preload="none"
         className="absolute inset-0 w-full h-full object-cover object-center"
@@ -204,8 +204,8 @@ function ScheduleSection({ schedules = [] }) {
           transition={{ duration: 0.6 }}
           className="mb-10 md:mb-12 max-w-3xl"
         >
-          <span className="inline-flex items-center gap-3 text-[#39d353] text-xs font-bold uppercase tracking-[0.3em]">
-            <span className="w-6 h-px bg-[#39d353]" />
+          <span className="inline-flex items-center gap-3 text-[#ccff00] text-xs font-bold uppercase tracking-[0.3em]">
+            <span className="w-6 h-px bg-[#ccff00]" />
             Horarios
           </span>
           <h2 className="mt-3 text-[clamp(2rem,5vw,4.5rem)] font-black uppercase leading-[0.9] text-white">
@@ -237,7 +237,7 @@ function ScheduleSection({ schedules = [] }) {
                   aria-hidden="true"
                   className="absolute w-[300%] aspect-square top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
                   style={{
-                    background: 'conic-gradient(from 0deg, transparent 42%, #39d35300 44%, #39d353 48%, #c8ffd2 50%, #39d353 52%, #39d35300 56%, transparent 58%)',
+                    background: 'conic-gradient(from 0deg, transparent 42%, #ccff0000 44%, #ccff00 48%, #e6ff80 50%, #ccff00 52%, #ccff0000 56%, transparent 58%)',
                     animation: `neon-border-rotate 2.5s linear infinite, ${seqAnim} 7.5s linear infinite`,
                   }}
                 />
@@ -254,7 +254,7 @@ function ScheduleSection({ schedules = [] }) {
 
                   <div className="flex-1 space-y-3.5">
                     {hours.map(h => (
-                      <p key={h} className={`font-black tracking-tight leading-none ${is_special ? 'text-[#39d353] text-[2rem]' : 'text-white text-[1.7rem]'}`}>
+                      <p key={h} className={`font-black tracking-tight leading-none ${is_special ? 'text-[#ccff00] text-[2rem]' : 'text-white text-[1.7rem]'}`}>
                         {h}
                       </p>
                     ))}
@@ -262,7 +262,7 @@ function ScheduleSection({ schedules = [] }) {
 
                   <div className="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between">
                     <span className="text-[10px] uppercase tracking-[0.18em] text-white/35">Estado</span>
-                    <span className={`text-[11px] font-semibold uppercase tracking-[0.15em] ${is_special ? 'text-[#39d353]' : 'text-white/80'}`}>
+                    <span className={`text-[11px] font-semibold uppercase tracking-[0.15em] ${is_special ? 'text-[#ccff00]' : 'text-white/80'}`}>
                       {is_special ? 'Horario Premium' : 'Disponible'}
                     </span>
                   </div>
@@ -313,8 +313,8 @@ export default function HomePage() {
         aria-label="Escribenos por WhatsApp"
         className="fixed bottom-6 right-6 z-[70] group"
       >
-        <div className="absolute inset-0 rounded-full bg-[#39d353]/30 blur-xl group-hover:bg-[#39d353]/45 transition-colors duration-300" />
-        <div className="relative w-14 h-14 rounded-full border border-[#39d353]/70 bg-black/85 backdrop-blur-md flex items-center justify-center text-[#39d353] shadow-[0_0_24px_#39d35388,0_0_52px_#39d35344] group-hover:scale-105 transition-transform duration-200">
+        <div className="absolute inset-0 rounded-full bg-[#ccff00]/30 blur-xl group-hover:bg-[#ccff00]/45 transition-colors duration-300" />
+        <div className="relative w-14 h-14 rounded-full border border-[#ccff00]/70 bg-black/85 backdrop-blur-md flex items-center justify-center text-[#ccff00] shadow-[0_0_24px_#ccff0088,0_0_52px_#ccff0044] group-hover:scale-105 transition-transform duration-200">
           <MessageCircle size={24} strokeWidth={2.2} />
         </div>
       </a>

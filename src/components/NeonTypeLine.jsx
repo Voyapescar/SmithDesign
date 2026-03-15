@@ -35,7 +35,7 @@ export default function NeonTypeLine({ text, startDelay = 0, speedMs = 165 }) {
         animate={{ opacity: [0.25, 0.45, 0.25] }}
         transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
         style={{
-          background: 'radial-gradient(ellipse 70% 60% at 50% 50%, #39d35344 0%, transparent 75%)',
+          background: 'radial-gradient(ellipse 70% 60% at 50% 50%, #ccff0044 0%, transparent 75%)',
           filter: 'blur(10px)',
         }}
       />
@@ -45,9 +45,9 @@ export default function NeonTypeLine({ text, startDelay = 0, speedMs = 165 }) {
         animate={{
           opacity: [0.88, 1, 0.88],
           textShadow: [
-            '0 0 8px #39d35388, 0 0 20px #39d35355',
-            '0 0 12px #39d353bb, 0 0 30px #39d35388',
-            '0 0 8px #39d35388, 0 0 20px #39d35355',
+            '0 0 8px #ccff0088, 0 0 20px #ccff0055',
+            '0 0 12px #ccff00bb, 0 0 30px #ccff0088',
+            '0 0 8px #ccff0088, 0 0 20px #ccff0055',
           ],
         }}
         transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
@@ -58,7 +58,7 @@ export default function NeonTypeLine({ text, startDelay = 0, speedMs = 165 }) {
       <motion.span
         animate={{ opacity: visibleChars >= text.length ? 0 : [1, 0.2, 1] }}
         transition={{ duration: 1.05, repeat: Infinity, ease: 'easeInOut' }}
-        className="inline-block w-[2px] h-5 md:h-6 bg-[#39d353] shadow-[0_0_12px_#39d353,0_0_28px_#39d353aa]"
+        className="inline-block w-[2px] h-5 md:h-6 bg-[#ccff00] shadow-[0_0_12px_#ccff00,0_0_28px_#ccff00aa]"
         aria-hidden="true"
       />
     </div>

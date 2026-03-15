@@ -242,7 +242,7 @@ function ProgressDot({ index, indexMV }) {
   return (
     <motion.div
       style={{ scale, opacity }}
-      className="w-1.5 h-1.5 rounded-full bg-[#39d353] origin-center"
+      className="w-1.5 h-1.5 rounded-full bg-[#ccff00] origin-center"
       title={`Sección ${index + 1}`}
     />
   )

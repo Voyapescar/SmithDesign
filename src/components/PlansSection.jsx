@@ -26,14 +26,14 @@ function PlanCard({ plan, index }) {
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.55, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
       className="relative rounded-2xl overflow-hidden p-[2px]"
-      style={isHighlighted ? { boxShadow: '0 0 40px #39d35344, 0 0 80px #39d35318' } : {}}
+      style={isHighlighted ? { boxShadow: '0 0 40px #ccff0044, 0 0 80px #ccff0018' } : {}}
     >
       {/* ── Traveling neon border ring ── */}
       <div
         aria-hidden="true"
         className="absolute w-[300%] aspect-square top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
         style={{
-          background: 'conic-gradient(from 0deg, transparent 42%, #39d35300 44%, #39d353 48%, #c8ffd2 50%, #39d353 52%, #39d35300 56%, transparent 58%)',
+          background: 'conic-gradient(from 0deg, transparent 42%, #ccff0000 44%, #ccff00 48%, #e6ff80 50%, #ccff00 52%, #ccff0000 56%, transparent 58%)',
           animation: `neon-border-rotate ${NEON_PER_CARD}s linear infinite, ${seqAnim} ${NEON_TOTAL}s linear infinite`,
         }}
       />
@@ -43,13 +43,13 @@ function PlanCard({ plan, index }) {
         className={`
           relative flex flex-col rounded-[14px] p-4 sm:p-6 z-10 overflow-hidden h-full
           ${isHighlighted
-            ? 'bg-[#39d353] text-black'
+            ? 'bg-[#ccff00] text-black'
             : 'bg-[#080808] text-white'
           }
         `}
       >
         {isHighlighted && (
-          <div className="absolute top-0 right-8 flex items-center gap-1.5 bg-black text-[#39d353] text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-b-xl">
+          <div className="absolute top-0 right-8 flex items-center gap-1.5 bg-black text-[#ccff00] text-[10px] font-black uppercase tracking-[0.2em] px-4 py-2 rounded-b-xl">
             <Zap size={10} fill="currentColor" /> Más Popular
           </div>
         )}
@@ -80,8 +80,8 @@ function PlanCard({ plan, index }) {
               transition={{ delay: index * 0.1 + i * 0.06 }}
               className="flex items-start gap-3 text-sm"
             >
-              <span className={`flex-shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center ${isHighlighted ? 'bg-black/15' : 'bg-[#39d353]/12'}`}>
-                <Check size={10} className={isHighlighted ? 'text-black' : 'text-[#39d353]'} strokeWidth={3} />
+              <span className={`flex-shrink-0 mt-0.5 w-4 h-4 rounded-full flex items-center justify-center ${isHighlighted ? 'bg-black/15' : 'bg-[#ccff00]/12'}`}>
+                <Check size={10} className={isHighlighted ? 'text-black' : 'text-[#ccff00]'} strokeWidth={3} />
               </span>
               <span className={isHighlighted ? 'text-black/75' : 'text-white/55'}>{feature}</span>
             </motion.li>
@@ -95,8 +95,8 @@ function PlanCard({ plan, index }) {
             py-4 rounded-xl font-bold text-sm uppercase tracking-widest
             transition-all duration-200
             ${isHighlighted
-              ? 'bg-black text-[#39d353] hover:bg-[#111] hover:gap-4'
-              : 'bg-[#39d353]/8 border border-[#39d353]/25 text-[#39d353] hover:bg-[#39d353] hover:text-black hover:border-transparent'
+              ? 'bg-black text-[#ccff00] hover:bg-[#111] hover:gap-4'
+              : 'bg-[#ccff00]/8 border border-[#ccff00]/25 text-[#ccff00] hover:bg-[#ccff00] hover:text-black hover:border-transparent'
             }
           `}
         >
@@ -114,7 +114,7 @@ function PlanCard({ plan, index }) {
  */
 export default function PlansSection({ plans = [], loading = false }) {
   return (
-    <section id="plans" className="relative overflow-hidden h-full w-full px-4 sm:px-6 md:px-8 bg-black flex flex-col justify-center">
+    <section id="plans" className="relative overflow-hidden h-full w-full px-4 sm:px-6 md:px-8 py-24 md:py-0 bg-black flex flex-col justify-center">
       {/* ── Background video ── */}
       <video
         autoPlay muted loop playsInline preload="none"
@@ -133,12 +133,12 @@ export default function PlansSection({ plans = [], loading = false }) {
           transition={{ duration: 0.6 }}
           className="mb-8"
         >
-          <span className="inline-flex items-center gap-3 text-[#39d353] text-xs font-bold uppercase tracking-[0.3em]">
-            <span className="w-6 h-px bg-[#39d353]" />
+          <span className="inline-flex items-center gap-3 text-[#ccff00] text-xs font-bold uppercase tracking-[0.3em]">
+            <span className="w-6 h-px bg-[#ccff00]" />
             Membresías
           </span>
           <h2 className="mt-2 text-[clamp(1.6rem,4vw,3.5rem)] font-black uppercase leading-[0.9] text-white">
-            Planes <span className="text-[#39d353]">Disponibles</span>
+            Planes <span className="text-[#ccff00]">Disponibles</span>
           </h2>
         </motion.div>
 

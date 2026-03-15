@@ -1,7 +1,7 @@
-﻿import { motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import * as LucideIcons from 'lucide-react'
 
-// grid_size → Tailwind CSS grid classes
+// grid_size ? Tailwind CSS grid classes
 const sizeClasses = {
   normal: 'col-span-1 row-span-1',
   wide:   'col-span-2 row-span-1',
@@ -39,8 +39,8 @@ function BentoCard({ item, index }) {
         border border-white/[0.06]
         bg-[#080808]
         transition-[box-shadow,border-color] duration-300
-        hover:border-[#39d353]/25
-        hover:[box-shadow:0_0_0_1px_#39d35318,0_0_30px_#39d35310,inset_0_0_20px_#39d35306]
+        hover:border-[#ccff00]/25
+        hover:[box-shadow:0_0_0_1px_#ccff0018,0_0_30px_#ccff0010,inset_0_0_20px_#ccff0006]
       `}
     >
       {/* Background image with parallax-lite */}
@@ -52,11 +52,11 @@ function BentoCard({ item, index }) {
       )}
 
       {/* Neon top edge */}
-      <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-[#39d353]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
+      <div className="absolute top-0 left-4 right-4 h-px bg-gradient-to-r from-transparent via-[#ccff00]/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
 
       {/* Neon corner accent */}
       <div className="absolute top-0 left-0 w-16 h-16 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-        style={{ background: 'radial-gradient(circle at 0 0, #39d35314 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle at 0 0, #ccff0014 0%, transparent 70%)' }}
       />
 
       <div className="relative z-10 p-6 h-full flex flex-col justify-between min-h-[200px]">
@@ -65,9 +65,9 @@ function BentoCard({ item, index }) {
           <motion.div
             whileHover={{ rotate: [0, -8, 8, 0] }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#39d353]/8 mb-5 group-hover:bg-[#39d353]/16 transition-colors duration-300 border border-[#39d353]/10 group-hover:border-[#39d353]/30"
+            className="inline-flex items-center justify-center w-11 h-11 rounded-xl bg-[#ccff00]/8 mb-5 group-hover:bg-[#ccff00]/16 transition-colors duration-300 border border-[#ccff00]/10 group-hover:border-[#ccff00]/30"
           >
-            <IconComponent size={20} className="text-[#39d353]" />
+            <IconComponent size={20} className="text-[#ccff00]" />
           </motion.div>
 
           <h3 className="text-base font-bold text-white leading-snug mb-2 group-hover:text-white transition-colors">
@@ -79,7 +79,7 @@ function BentoCard({ item, index }) {
         </div>
 
         {/* Bottom neon line reveal */}
-        <div className="mt-6 h-px w-0 group-hover:w-full bg-gradient-to-r from-[#39d353]/40 to-transparent transition-all duration-500" />
+        <div className="mt-6 h-px w-0 group-hover:w-full bg-gradient-to-r from-[#ccff00]/40 to-transparent transition-all duration-500" />
       </div>
     </motion.div>
   )
@@ -107,8 +107,8 @@ export default function BentoGrid({ services = [], loading = false }) {
           className="mb-14 flex flex-col md:flex-row md:items-end md:justify-between gap-4"
         >
           <div>
-            <span className="inline-flex items-center gap-3 text-[#39d353] text-xs font-bold uppercase tracking-[0.3em]">
-              <span className="w-6 h-px bg-[#39d353]" />
+            <span className="inline-flex items-center gap-3 text-[#ccff00] text-xs font-bold uppercase tracking-[0.3em]">
+              <span className="w-6 h-px bg-[#ccff00]" />
               Servicios
             </span>
             <h2 className="mt-3 text-[clamp(2rem,5vw,4.5rem)] font-black uppercase leading-[0.9] text-white">

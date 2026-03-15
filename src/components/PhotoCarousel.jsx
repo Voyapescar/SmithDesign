@@ -39,7 +39,7 @@ export default function PhotoCarousel({ slides = [], loading = false }) {
   if (loading) {
     return (
       <section className="relative h-screen bg-[#050505] flex items-center justify-center overflow-hidden">
-        <div className="w-12 h-12 border-2 border-[#39d353] border-t-transparent rounded-full animate-spin" />
+        <div className="w-12 h-12 border-2 border-[#ccff00] border-t-transparent rounded-full animate-spin" />
       </section>
     )
   }
@@ -93,7 +93,7 @@ export default function PhotoCarousel({ slides = [], loading = false }) {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
           >
-            <p className="text-[#39d353] text-[10px] font-bold uppercase tracking-[0.3em] mb-1">
+            <p className="text-[#ccff00] text-[10px] font-bold uppercase tracking-[0.3em] mb-1">
               {String(current + 1).padStart(2, '0')}&nbsp;/&nbsp;{String(total).padStart(2, '0')}
             </p>
             <p className="text-white/60 text-sm font-medium">{slides[current].alt_text}</p>
@@ -108,7 +108,7 @@ export default function PhotoCarousel({ slides = [], loading = false }) {
               onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i) }}
               aria-label={`Imagen ${i + 1}`}
               animate={i === current
-                ? { width: 28, backgroundColor: '#39d353', boxShadow: '0 0 10px #39d353aa' }
+                ? { width: 28, backgroundColor: '#ccff00', boxShadow: '0 0 10px #ccff00aa' }
                 : { width: 6, backgroundColor: 'rgba(255,255,255,0.25)', boxShadow: 'none' }
               }
               whileHover={i !== current ? { backgroundColor: 'rgba(255,255,255,0.5)' } : {}}
@@ -126,10 +126,10 @@ export default function PhotoCarousel({ slides = [], loading = false }) {
           key={label}
           onClick={() => go(dir)}
           aria-label={label}
-          whileHover={{ scale: 1.08, boxShadow: '0 0 28px #39d353aa, 0 0 60px #39d35333' }}
+          whileHover={{ scale: 1.08, boxShadow: '0 0 28px #ccff00aa, 0 0 60px #ccff0033' }}
           whileTap={{ scale: 0.93 }}
           transition={{ type: 'spring', stiffness: 340, damping: 22 }}
-          className={`absolute ${side} top-1/2 -translate-y-1/2 z-20 flex items-center justify-center gap-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md text-white/80 transition-colors duration-200 hover:border-[#39d353]/70 hover:text-[#39d353]`}
+          className={`absolute ${side} top-1/2 -translate-y-1/2 z-20 flex items-center justify-center gap-2 rounded-full border border-white/15 bg-black/55 backdrop-blur-md text-white/80 transition-colors duration-200 hover:border-[#ccff00]/70 hover:text-[#ccff00]`}
           style={{ width: 52, height: 52 }}
         >
           <Icon size={20} strokeWidth={1.8} />
@@ -139,8 +139,8 @@ export default function PhotoCarousel({ slides = [], loading = false }) {
       {/* ── Neon progress bar ────────────────────────────────── */}
       <div className="absolute bottom-0 left-0 right-0 z-30 h-[2px] bg-white/[0.05]">
         <motion.div
-          className="h-full bg-[#39d353]"
-          style={{ boxShadow: '0 0 8px #39d353, 0 0 20px #39d35366' }}
+          className="h-full bg-[#ccff00]"
+          style={{ boxShadow: '0 0 8px #ccff00, 0 0 20px #ccff0066' }}
           animate={{ width: `${((current + 1) / total) * 100}%` }}
           transition={{ duration: 0.4, ease: [0.22, 0.7, 0, 1] }}
         />

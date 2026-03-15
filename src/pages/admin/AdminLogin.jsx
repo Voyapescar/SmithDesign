@@ -1,4 +1,4 @@
-ï»¿import { useState } from 'react'
+import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../hooks/useAuth'
 import { Zap, Eye, EyeOff, Loader2 } from 'lucide-react'
@@ -19,7 +19,7 @@ export default function AdminLogin() {
     const { error: err } = await signIn(email, password)
     setLoading(false)
     if (err) {
-      setError('Credenciales incorrectas. Verifica tu email y contraseÃ±a.')
+      setError('Credenciales incorrectas. Verifica tu email y contraseña.')
     } else {
       navigate('/admin')
     }
@@ -29,8 +29,8 @@ export default function AdminLogin() {
     <div className="min-h-screen bg-black flex items-center justify-center px-6">
       <div className="w-full max-w-sm">
         <div className="text-center mb-10">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-[#39d353]/10 rounded-2xl mb-4">
-            <Zap size={24} className="text-[#39d353]" />
+          <div className="inline-flex items-center justify-center w-12 h-12 bg-[#ccff00]/10 rounded-2xl mb-4">
+            <Zap size={24} className="text-[#ccff00]" />
           </div>
           <h1 className="text-2xl font-black text-white uppercase tracking-tight">Admin</h1>
           <p className="text-white/30 text-sm mt-1">Panel de Control Privado</p>
@@ -46,12 +46,12 @@ export default function AdminLogin() {
               required
               autoComplete="email"
               placeholder="admin@smithdesign.com"
-              className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#39d353] transition-colors"
+              className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#ccff00] transition-colors"
             />
           </div>
 
           <div>
-            <label className="text-white/40 text-xs uppercase tracking-widest block mb-2">ContraseÃ±a</label>
+            <label className="text-white/40 text-xs uppercase tracking-widest block mb-2">Contraseña</label>
             <div className="relative">
               <input
                 type={showPass ? 'text' : 'password'}
@@ -59,8 +59,8 @@ export default function AdminLogin() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
-                className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#39d353] transition-colors pr-12"
+                placeholder="••••••••"
+                className="w-full bg-[#0a0a0a] border border-white/10 rounded-xl px-4 py-3.5 text-white text-sm placeholder-white/20 focus:outline-none focus:border-[#ccff00] transition-colors pr-12"
               />
               <button
                 type="button"
@@ -82,7 +82,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#39d353] text-black font-bold text-sm uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
+            className="w-full bg-[#ccff00] text-black font-bold text-sm uppercase tracking-widest py-4 rounded-xl hover:bg-white transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 mt-2"
           >
             {loading && <Loader2 size={16} className="animate-spin" />}
             {loading ? 'Accediendo...' : 'Acceder al Panel'}

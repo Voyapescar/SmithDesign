@@ -19,12 +19,12 @@ export default function AdminLayout({ children, activeTab, onTabChange, onSignOu
         {/* Branding */}
         <div className="px-5 py-7 border-b border-white/[0.06]">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-[#39d353]/10 border border-[#39d353]/20 flex items-center justify-center flex-shrink-0">
-              <Dumbbell size={15} className="text-[#39d353]" />
+            <div className="w-9 h-9 rounded-xl bg-[#ccff00]/10 border border-[#ccff00]/20 flex items-center justify-center flex-shrink-0">
+              <Dumbbell size={15} className="text-[#ccff00]" />
             </div>
             <div>
               <p className="text-white font-black text-sm uppercase tracking-tight leading-none">
-                Smith<span className="text-[#39d353]">Design</span>
+                Smith<span className="text-[#ccff00]">Design</span>
               </p>
               <p className="text-white/20 text-[9px] mt-0.5 uppercase tracking-widest">Panel Admin</p>
             </div>
@@ -42,14 +42,14 @@ export default function AdminLayout({ children, activeTab, onTabChange, onSignOu
                 onClick={() => onTabChange(id)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-all text-left group ${
                   active
-                    ? 'bg-[#39d353]/10 border border-[#39d353]/15'
+                    ? 'bg-[#ccff00]/10 border border-[#ccff00]/15'
                     : 'border border-transparent hover:bg-white/[0.03]'
                 }`}
               >
                 <div className={`w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors ${
-                  active ? 'bg-[#39d353]/15' : 'bg-white/[0.04] group-hover:bg-white/[0.07]'
+                  active ? 'bg-[#ccff00]/15' : 'bg-white/[0.04] group-hover:bg-white/[0.07]'
                 }`}>
-                  <Icon size={14} className={active ? 'text-[#39d353]' : 'text-white/35'} />
+                  <Icon size={14} className={active ? 'text-[#ccff00]' : 'text-white/35'} />
                 </div>
                 <div className="min-w-0">
                   <p className={`font-semibold text-[13px] leading-tight ${active ? 'text-white' : 'text-white/45'}`}>
@@ -59,7 +59,7 @@ export default function AdminLayout({ children, activeTab, onTabChange, onSignOu
                     {desc}
                   </p>
                 </div>
-                {active && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-[#39d353] flex-shrink-0" />}
+                {active && <div className="ml-auto w-1.5 h-1.5 rounded-full bg-[#ccff00] flex-shrink-0" />}
               </button>
             )
           })}
