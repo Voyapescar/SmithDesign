@@ -43,17 +43,31 @@ const MOCK_PLANS = [
   },
 ]
 
+const MOCK_TEAM = [
+  { id: 1, name: 'Camila Torres',  role: 'Entrenadora de Fuerza',  description: 'Diseña planes progresivos para hipertrofia y rendimiento, con seguimiento semanal de cargas y tecnica.',                     image_url: null, availability: 'Activa', sort_order: 1 },
+  { id: 2, name: 'Matias Rojas',   role: 'Coach de Funcional',     description: 'Especialista en movilidad y acondicionamiento metabolico para mejorar resistencia, coordinacion y postura.', image_url: null, availability: 'Activa', sort_order: 2 },
+  { id: 3, name: 'Valentina Diaz', role: 'Kinesiologa Deportiva',  description: 'Evalua patrones de movimiento, previene lesiones y acompana la recuperacion para entrenar de forma segura.', image_url: null, availability: 'Activa', sort_order: 3 },
+]
+
+const MOCK_SCHEDULES = [
+  { id: 1, label: 'Horario Regular',  days: 'Lunes a Viernes',    hours: ['8:00 – 13:00', '15:00 – 22:00'], is_special: false, sort_order: 1 },
+  { id: 2, label: 'Fin de Semana',    days: 'Sábados y Domingos', hours: ['9:00 – 14:00'],                  is_special: false, sort_order: 2 },
+  { id: 3, label: 'Horario Especial', days: 'Lunes a Viernes',    hours: ['6:00 – 8:00'],                   is_special: true,  sort_order: 3 },
+]
+
 /**
  * useGymData — fetches all four Supabase tables in parallel.
  * Falls back to built-in mock data when Supabase is not configured.
  */
 export function useGymData() {
-  const [content,  setContent]  = useState(DEFAULT_CONTENT)
-  const [services, setServices] = useState(null)
-  const [slides,   setSlides]   = useState(null)
-  const [plans,    setPlans]    = useState(null)
-  const [loading,  setLoading]  = useState(true)
-  const [error,    setError]    = useState(null)
+  const [content,     setContent]     = useState(DEFAULT_CONTENT)
+  const [services,    setServices]    = useState(null)
+  const [slides,      setSlides]      = useState(null)
+  const [plans,       setPlans]       = useState(null)
+  const [teamMembers, setTeamMembers] = useState(null)
+  const [schedules,   setSchedules]   = useState(null)
+  const [loading,     setLoading]     = useState(true)
+  const [error,       setError]       = useState(null)
 
   const fetchAll = useCallback(async () => {
     setLoading(true)
@@ -65,6 +79,8 @@ export function useGymData() {
       setServices(MOCK_SERVICES)
       setSlides(MOCK_SLIDES)
       setPlans(MOCK_PLANS)
+      setTeamMembers(MOCK_TEAM)
+      setSchedules(MOCK_SCHEDULES)
       setLoading(false)
       return
     }
@@ -76,14 +92,18 @@ export function useGymData() {
         { data: serviceRows, error: e2 },
         { data: slideRows,   error: e3 },
         { data: planRows,    error: e4 },
+        { data: teamRows,    error: e5 },
+        { data: scheduleRows, error: e6 },
       ] = await Promise.all([
         supabase.from('site_content').select('*'),
         supabase.from('services_bento').select('*').order('sort_order', { ascending: true }),
         supabase.from('carousel_slides').select('*').order('sort_order', { ascending: true }),
         supabase.from('plans').select('*').order('sort_order', { ascending: true }),
+        supabase.from('team_members').select('*').order('sort_order', { ascending: true }),
+        supabase.from('schedules').select('*').order('sort_order', { ascending: true }),
       ])
 
-      const firstError = e1 || e2 || e3 || e4
+      const firstError = e1 || e2 || e3 || e4 || e5 || e6
       if (firstError) throw firstError
 
       if (contentRows) {
@@ -95,12 +115,16 @@ export function useGymData() {
       setServices(serviceRows || [])
       setSlides(slideRows || [])
       setPlans(planRows || [])
+      setTeamMembers(teamRows || [])
+      setSchedules(scheduleRows || [])
     } catch (err) {
       setError(err?.message || 'Error fetching data from Supabase.')
       // Fallback to mock data so the UI is never empty
       setServices(MOCK_SERVICES)
       setSlides(MOCK_SLIDES)
       setPlans(MOCK_PLANS)
+      setTeamMembers(MOCK_TEAM)
+      setSchedules(MOCK_SCHEDULES)
     } finally {
       setLoading(false)
     }
@@ -108,5 +132,5 @@ export function useGymData() {
 
   useEffect(() => { fetchAll() }, [fetchAll])
 
-  return { content, services, slides, plans, loading, error, refetch: fetchAll }
+  return { content, services, slides, plans, teamMembers, schedules, loading, error, refetch: fetchAll }
 }

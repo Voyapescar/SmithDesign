@@ -93,6 +93,45 @@ INSERT INTO public.plans (name, price, billing_period, features, highlight_neon,
    FALSE, 3)
 ON CONFLICT DO NOTHING;
 
+-- ─────────────────────────────────────────────
+-- 5. TEAM MEMBERS
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.team_members (
+  id           BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name         TEXT        NOT NULL,
+  role         TEXT        NOT NULL,
+  description  TEXT        NOT NULL DEFAULT '',
+  image_url    TEXT,
+  availability TEXT        NOT NULL DEFAULT 'Activa',
+  sort_order   INT         NOT NULL DEFAULT 0,
+  created_at   TIMESTAMPTZ DEFAULT now()
+);
+
+INSERT INTO public.team_members (name, role, description, image_url, availability, sort_order) VALUES
+  ('Camila Torres',  'Entrenadora de Fuerza',   'Diseña planes progresivos para hipertrofia y rendimiento, con seguimiento semanal de cargas y tecnica.',                                      NULL, 'Activa', 1),
+  ('Matias Rojas',   'Coach de Funcional',       'Especialista en movilidad y acondicionamiento metabolico para mejorar resistencia, coordinacion y postura.',                                  NULL, 'Activa', 2),
+  ('Valentina Diaz', 'Kinesiologa Deportiva',    'Evalua patrones de movimiento, previene lesiones y acompana la recuperacion para entrenar de forma segura.',                                  NULL, 'Activa', 3)
+ON CONFLICT DO NOTHING;
+
+-- ─────────────────────────────────────────────
+-- 6. SCHEDULES
+-- ─────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS public.schedules (
+  id          BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  label       TEXT        NOT NULL,
+  days        TEXT        NOT NULL,
+  hours       TEXT[]      NOT NULL DEFAULT '{}',
+  is_special  BOOLEAN     NOT NULL DEFAULT FALSE,
+  sort_order  INT         NOT NULL DEFAULT 0,
+  created_at  TIMESTAMPTZ DEFAULT now()
+);
+
+INSERT INTO public.schedules (label, days, hours, is_special, sort_order) VALUES
+  ('Horario Regular',  'Lunes a Viernes',    ARRAY['8:00 – 13:00', '15:00 – 22:00'], FALSE, 1),
+  ('Fin de Semana',    'Sábados y Domingos', ARRAY['9:00 – 14:00'],                  FALSE, 2),
+  ('Horario Especial', 'Lunes a Viernes',    ARRAY['6:00 – 8:00'],                   TRUE,  3)
+ON CONFLICT DO NOTHING;
+
 -- ============================================================
 --  ROW LEVEL SECURITY (RLS)
 -- ============================================================
@@ -102,10 +141,19 @@ ALTER TABLE public.site_content    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.services_bento  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.carousel_slides ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.plans           ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.team_members    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.schedules       ENABLE ROW LEVEL SECURITY;
 
 -- ─────────────────────────────────────────────
 -- PUBLIC: SELECT only (anonymous + authenticated)
 -- ─────────────────────────────────────────────
+DROP POLICY IF EXISTS "public_read_site_content"    ON public.site_content;
+DROP POLICY IF EXISTS "public_read_services_bento"  ON public.services_bento;
+DROP POLICY IF EXISTS "public_read_carousel_slides" ON public.carousel_slides;
+DROP POLICY IF EXISTS "public_read_plans"           ON public.plans;
+DROP POLICY IF EXISTS "public_read_team_members"    ON public.team_members;
+DROP POLICY IF EXISTS "public_read_schedules"       ON public.schedules;
+
 CREATE POLICY "public_read_site_content"
   ON public.site_content FOR SELECT
   USING (true);
@@ -122,11 +170,26 @@ CREATE POLICY "public_read_plans"
   ON public.plans FOR SELECT
   USING (true);
 
+CREATE POLICY "public_read_team_members"
+  ON public.team_members FOR SELECT
+  USING (true);
+
+CREATE POLICY "public_read_schedules"
+  ON public.schedules FOR SELECT
+  USING (true);
+
 -- ─────────────────────────────────────────────
 -- ADMIN: Full write access (authenticated users only)
 -- For production, replace `auth.role() = 'authenticated'`
 -- with a specific email check or a custom claim.
 -- ─────────────────────────────────────────────
+DROP POLICY IF EXISTS "admin_write_site_content"    ON public.site_content;
+DROP POLICY IF EXISTS "admin_write_services_bento"  ON public.services_bento;
+DROP POLICY IF EXISTS "admin_write_carousel_slides" ON public.carousel_slides;
+DROP POLICY IF EXISTS "admin_write_plans"           ON public.plans;
+DROP POLICY IF EXISTS "admin_write_team_members"    ON public.team_members;
+DROP POLICY IF EXISTS "admin_write_schedules"       ON public.schedules;
+
 CREATE POLICY "admin_write_site_content"
   ON public.site_content FOR ALL
   USING (auth.role() = 'authenticated')
@@ -147,6 +210,16 @@ CREATE POLICY "admin_write_plans"
   USING (auth.role() = 'authenticated')
   WITH CHECK (auth.role() = 'authenticated');
 
+CREATE POLICY "admin_write_team_members"
+  ON public.team_members FOR ALL
+  USING (auth.role() = 'authenticated')
+  WITH CHECK (auth.role() = 'authenticated');
+
+CREATE POLICY "admin_write_schedules"
+  ON public.schedules FOR ALL
+  USING (auth.role() = 'authenticated')
+  WITH CHECK (auth.role() = 'authenticated');
+
 -- ============================================================
 --  HELPER: Auto-update updated_at on site_content
 -- ============================================================
@@ -158,6 +231,7 @@ BEGIN
 END;
 $$;
 
+DROP TRIGGER IF EXISTS set_updated_at ON public.site_content;
 CREATE TRIGGER set_updated_at
   BEFORE UPDATE ON public.site_content
   FOR EACH ROW EXECUTE FUNCTION public.handle_updated_at();

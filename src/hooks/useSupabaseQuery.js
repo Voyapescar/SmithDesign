@@ -13,6 +13,7 @@ export function useSupabaseQuery(table, options = {}) {
 
   const fetchData = async () => {
     setLoading(true)
+    if (!supabase) { setError('Supabase no configurado'); setLoading(false); return }
     try {
       let query = supabase.from(table).select('*')
       if (orderBy) query = query.order(orderBy, { ascending })

@@ -68,7 +68,7 @@ function AboutPanel({ content, loading }) {
           whileInView={{ opacity: 1, x: 0, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex-shrink-0 w-full max-w-[27rem] flex justify-center md:justify-end mt-16 md:mt-24"
+          className="flex-shrink-0 w-full max-w-[34rem] flex justify-center md:justify-end mt-6 md:mt-10"
         >
           <InstagramPanel />
         </motion.div>
@@ -78,53 +78,19 @@ function AboutPanel({ content, loading }) {
   )
 }
 
-// ─── Schedule section ────────────────────────────────────
-const SCHEDULES = [
-  {
-    label: 'Horario Regular',
-    days:  'Lunes a Viernes',
-    hours: ['8:00 am – 1:00 pm', '3:00 pm – 10:00 pm'],
-    special: false,
-  },
-  {
-    label: 'Fin de Semana',
-    days:  'Sábados y Domingos',
-    hours: ['9:00 am – 2:00 pm'],
-    special: false,
-  },
-]
+function ProfessionalsSection({ members = [], loading }) {
+  if (loading) {
+    return (
+      <section className="relative h-full min-h-screen w-full px-6 py-12 md:px-12 md:py-16 flex items-center overflow-hidden">
+        <div className="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+          {[0,1,2].map(i => (
+            <div key={i} className="rounded-3xl bg-[#0d0d0d] min-h-[430px] border border-white/[0.04] animate-pulse" />
+          ))}
+        </div>
+      </section>
+    )
+  }
 
-const PROFESSIONALS = [
-  {
-    id: 1,
-    name: 'Camila Torres',
-    role: 'Entrenadora de Fuerza',
-    description:
-      'Diseña planes progresivos para hipertrofia y rendimiento, con seguimiento semanal de cargas y tecnica.',
-    image:
-      'https://images.unsplash.com/photo-1594381898411-846e7d193883?w=1200&q=80',
-  },
-  {
-    id: 2,
-    name: 'Matias Rojas',
-    role: 'Coach de Funcional',
-    description:
-      'Especialista en movilidad y acondicionamiento metabolico para mejorar resistencia, coordinacion y postura.',
-    image:
-      'https://images.unsplash.com/photo-1567013127542-490d757e51fc?w=1200&q=80',
-  },
-  {
-    id: 3,
-    name: 'Valentina Diaz',
-    role: 'Kinesiologa Deportiva',
-    description:
-      'Evalua patrones de movimiento, previene lesiones y acompana la recuperacion para entrenar de forma segura.',
-    image:
-      'https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?w=1200&q=80',
-  },
-]
-
-function ProfessionalsSection() {
   return (
     <section id="profesionales" className="relative h-full min-h-screen w-full px-6 py-12 md:px-12 md:py-16 flex items-center overflow-hidden">
       <video
@@ -160,7 +126,7 @@ function ProfessionalsSection() {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch md:auto-rows-fr">
-          {PROFESSIONALS.map((person, i) => (
+          {members.map((person, i) => (
             <motion.article
               key={person.id}
               initial={{ opacity: 0, y: 40 }}
@@ -168,56 +134,46 @@ function ProfessionalsSection() {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
               whileHover={{ y: -4 }}
-              className="group relative rounded-[2rem] overflow-hidden p-[2px] hover:shadow-[0_0_35px_rgba(57,211,83,0.3)] transition-all duration-700"
+              className="group relative rounded-3xl overflow-hidden p-[1px]"
             >
-              {/* Animated Conic Border Edge */}
               <div
                 aria-hidden="true"
-                className="absolute w-[300%] aspect-square top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none opacity-50 group-hover:opacity-100 transition-opacity duration-700"
+                className="absolute w-[280%] aspect-square top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none"
                 style={{
-                  background: 'conic-gradient(from 0deg, transparent 35%, #39d35322 42%, #39d353 48%, #c8ffd2 50%, #39d353 52%, #39d35322 58%, transparent 65%)',
-                  animation: `neon-border-rotate 3s linear infinite, ${['neon-seq-0', 'neon-seq-1', 'neon-seq-2'][i] ?? 'neon-seq-0'} 6s linear infinite`,
+                  background: 'conic-gradient(from 0deg, transparent 42%, #39d35300 44%, #39d353 48%, #c8ffd2 50%, #39d353 52%, #39d35300 56%, transparent 58%)',
+                  animation: `neon-border-rotate 2.8s linear infinite, ${['neon-seq-0', 'neon-seq-1', 'neon-seq-2'][i] ?? 'neon-seq-0'} 7.5s linear infinite`,
                 }}
               />
 
-              {/* Subdued background gradient that brightens on hover */}
-              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-b from-[#39d353]/10 via-black/0 to-[#39d353]/10 opacity-30 group-hover:opacity-100 transition-opacity duration-700" />
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-b from-[#39d353]/40 via-white/10 to-white/10 opacity-65 group-hover:opacity-100 transition-opacity duration-300" />
 
-              {/* Main Card Content */}
-              <div className="relative h-full min-h-[440px] rounded-[30px] border border-white/5 border-b-[#39d353]/20 group-hover:border-[#39d353]/40 bg-[#060606]/90 backdrop-blur-2xl overflow-hidden flex flex-col transition-all duration-700 z-10">
-                {/* Image Section */}
-                <div className="relative h-60 overflow-hidden">
-                  <img
-                    src={person.image}
-                    alt={person.name}
-                    loading="lazy"
-                    decoding="async"
-                    className="w-full h-full object-cover grayscale-[30%] group-hover:grayscale-0 transition-all duration-[800ms] ease-out group-hover:scale-110"
-                  />
-                  
-                  {/* Neon Image Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#060606] via-black/40 to-[#39d353]/30 mix-blend-overlay group-hover:mix-blend-normal transition-all duration-700 opacity-80 group-hover:opacity-30" />
-                  
-                  {/* Heavy Bottom Shadow for seamless blending */}
-                  <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#060606] to-transparent pointer-events-none" />
-
-                  {/* Top glow decoration */}
-                  <div className="absolute -top-10 -right-10 w-32 h-32 bg-[#39d353]/40 blur-[50px] rounded-full" />
+              <div className="relative h-full min-h-[430px] rounded-[22px] border border-white/[0.06] bg-[#090909] overflow-hidden flex flex-col">
+                <div className="relative h-56 overflow-hidden">
+                  {person.image_url
+                    ? <img src={person.image_url} alt={person.name} loading="lazy" decoding="async" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                    : <div className="w-full h-full bg-[#111] flex items-center justify-center"><span className="text-5xl font-black text-white/10 uppercase">{person.name?.[0]}</span></div>
+                  }
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
+                  <span className="absolute top-4 left-4 rounded-full border border-[#39d353]/40 bg-black/60 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.18em] text-[#39d353]">
+                    Elite Coach
+                  </span>
                 </div>
 
-                {/* Info Section */}
-                <div className="px-6 pb-7 pt-2 flex-1 flex flex-col relative z-20">
-                  <p className="text-[#39d353] text-[10px] font-black uppercase tracking-[0.25em] drop-shadow-[0_0_8px_rgba(57,211,83,0.4)]">
+                <div className="p-6 flex-1 flex flex-col">
+                  <p className="text-[#39d353] text-[11px] font-bold uppercase tracking-[0.22em]">
                     {person.role}
                   </p>
-                  
-                  <h3 className="mt-2 text-[1.85rem] leading-[1.1] font-black tracking-tight text-white group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-[#39d353] transition-all duration-500">
+                  <h3 className="mt-2 text-[1.65rem] leading-none font-black tracking-tight text-white">
                     {person.name}
                   </h3>
-                  
-                  <p className="mt-4 text-white/60 group-hover:text-white/80 leading-relaxed text-sm flex-1 font-medium transition-colors duration-500">
+                  <p className="mt-4 text-white/60 leading-relaxed text-sm flex-1">
                     {person.description}
                   </p>
+
+                  <div className="mt-5 pt-4 border-t border-white/[0.07] flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-white/35">Disponibilidad</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#39d353]">{person.availability || 'Activa'}</span>
+                  </div>
                 </div>
               </div>
             </motion.article>
@@ -228,7 +184,7 @@ function ProfessionalsSection() {
   )
 }
 
-function ScheduleSection() {
+function ScheduleSection({ schedules = [] }) {
   return (
     <section id="horarios" className="relative h-full min-h-screen w-full px-6 py-12 md:px-12 md:py-16 flex items-center overflow-hidden">
       <video
@@ -263,8 +219,8 @@ function ScheduleSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch md:auto-rows-fr max-w-4xl mx-auto">
-          {SCHEDULES.map(({ label, days, hours, special }, i) => {
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch md:auto-rows-fr">
+          {schedules.map(({ label, days, hours, is_special }, i) => {
             const seqAnims = ['neon-seq-0', 'neon-seq-1', 'neon-seq-2']
             const seqAnim  = seqAnims[i] ?? seqAnims[0]
             return (
@@ -296,12 +252,19 @@ function ScheduleSection() {
 
                   <div className="h-px mb-6 bg-white/[0.06]" />
 
-                  <div className="mt-7 flex flex-col gap-2.5">
-                    {hours.map((h) => (
-                      <p key={h} className="text-white font-medium text-[clamp(1.05rem,1.5vw,1.25rem)] tracking-wide">
+                  <div className="flex-1 space-y-3.5">
+                    {hours.map(h => (
+                      <p key={h} className={`font-black tracking-tight leading-none ${is_special ? 'text-[#39d353] text-[2rem]' : 'text-white text-[1.7rem]'}`}>
                         {h}
                       </p>
                     ))}
+                  </div>
+
+                  <div className="mt-6 pt-4 border-t border-white/[0.07] flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.18em] text-white/35">Estado</span>
+                    <span className={`text-[11px] font-semibold uppercase tracking-[0.15em] ${is_special ? 'text-[#39d353]' : 'text-white/80'}`}>
+                      {is_special ? 'Horario Premium' : 'Disponible'}
+                    </span>
                   </div>
                 </div>
               </motion.div>
@@ -315,7 +278,7 @@ function ScheduleSection() {
 
 // ─── Main page ────────────────────────────────────────────
 export default function HomePage() {
-  const { content, slides, plans, loading } = useGymData()
+  const { content, slides, plans, teamMembers, schedules, loading } = useGymData()
 
   return (
     <main className="bg-black text-white">
@@ -335,10 +298,10 @@ export default function HomePage() {
             <PhotoCarousel slides={slides || []} loading={loading} />
           </div>
           <div className="h-full w-full overflow-hidden">
-            <ProfessionalsSection />
+            <ProfessionalsSection members={teamMembers || []} loading={loading} />
           </div>
           <div className="h-full w-full overflow-hidden">
-            <ScheduleSection />
+            <ScheduleSection schedules={schedules || []} />
           </div>
         </HorizontalScroll>
       </div>

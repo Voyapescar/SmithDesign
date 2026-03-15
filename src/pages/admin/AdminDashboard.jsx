@@ -259,7 +259,7 @@ function BentoPanel({ toast }) {
 }
 
 // ─── PlanCard ────────────────────────────────────────────
-function PlanCard({ plan, saving, onUpdate, onUpdateFeatures }) {
+function PlanCard({ plan, saving, onUpdate, onUpdateFeatures, onRemove }) {
   const [features, setFeatures] = useState(plan.features || [])
 
   const addFeature    = () => setFeatures(f => [...f, ''])
@@ -277,6 +277,9 @@ function PlanCard({ plan, saving, onUpdate, onUpdateFeatures }) {
       <div className="flex items-center gap-3 pb-3 border-b border-white/[0.05]">
         <span className="text-[#39d353] font-black text-sm uppercase tracking-widest flex-1">{plan.name}</span>
         {saving === plan.id && <Loader2 size={14} className="text-[#39d353] animate-spin" />}
+        <button onClick={() => onRemove(plan.id)} className="text-white/20 hover:text-red-400 transition-colors">
+          <Trash2 size={14} />
+        </button>
       </div>
 
       {/* Fields */}
@@ -386,6 +389,24 @@ function PlansPanel({ toast }) {
     }
   }
 
+  const remove = async (id) => {
+    if (!window.confirm('¿Eliminar este plan?')) return
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    await supabase.from('plans').delete().eq('id', id)
+    toast('Plan eliminado')
+    refetch()
+  }
+
+  const add = async () => {
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    await supabase.from('plans').insert({
+      name: 'Nuevo Plan', price: 0, billing_period: 'mes', features: [], highlight_neon: false,
+      sort_order: (plans?.length || 0) + 1,
+    })
+    toast('Plan añadido')
+    refetch()
+  }
+
   if (loading) return <p className="text-white/30 text-sm animate-pulse">Cargando planes...</p>
 
   return (
@@ -397,8 +418,15 @@ function PlansPanel({ toast }) {
           saving={saving}
           onUpdate={update}
           onUpdateFeatures={updateFeatures}
+          onRemove={remove}
         />
       ))}
+      <button
+        onClick={add}
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all"
+      >
+        <Plus size={14} /> Añadir Plan
+      </button>
     </div>
   )
 }
@@ -540,12 +568,270 @@ function CarouselPanel({ toast }) {
   )
 }
 
+// ─── TeamMembersPanel ─────────────────────────────────────
+function TeamMembersPanel({ toast }) {
+  const { data: members, loading, refetch } = useSupabaseQuery('team_members', { orderBy: 'sort_order' })
+  const [saving, setSaving] = useState(null)
+  const [adding, setAdding] = useState(false)
+  const [uploading, setUploading] = useState(null)
+
+  const update = async (id, field, value) => {
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    setSaving(id)
+    try {
+      await supabase.from('team_members').update({ [field]: value }).eq('id', id)
+      toast('Miembro actualizado')
+    } catch {
+      toast('Error al guardar', 'error')
+    } finally {
+      setSaving(null)
+    }
+  }
+
+  const add = async () => {
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    setAdding(true)
+    await supabase.from('team_members').insert({
+      name: 'Nuevo Profesional', role: 'Especialidad', description: '', availability: 'Activa',
+      sort_order: (members?.length || 0) + 1,
+    })
+    toast('Miembro añadido')
+    refetch()
+    setAdding(false)
+  }
+
+  const remove = async (id) => {
+    if (!window.confirm('¿Eliminar este miembro del equipo?')) return
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    await supabase.from('team_members').delete().eq('id', id)
+    toast('Miembro eliminado')
+    refetch()
+  }
+
+  const handleImageUpload = async (id, file) => {
+    if (!file || !supabase) return
+    if (!file.type.startsWith('image/')) { toast('El archivo debe ser una imagen', 'error'); return }
+    setUploading(id)
+    try {
+      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_')
+      const path = `team/${id}_${Date.now()}_${cleanName}`
+      const { error: upErr } = await supabase.storage.from(BUCKET).upload(path, file, { upsert: true, contentType: file.type })
+      if (upErr) throw upErr
+      const { data: { publicUrl } } = supabase.storage.from(BUCKET).getPublicUrl(path)
+      await supabase.from('team_members').update({ image_url: publicUrl }).eq('id', id)
+      toast('Foto actualizada')
+      refetch()
+    } catch (err) {
+      toast(err?.message || 'Error al subir imagen', 'error')
+    } finally {
+      setUploading(null)
+    }
+  }
+
+  if (loading) return <p className="text-white/30 text-sm animate-pulse">Cargando equipo...</p>
+
+  return (
+    <div className="space-y-4 max-w-3xl">
+      {members?.map(member => (
+        <div key={member.id} className="bg-[#0d0d0d] rounded-2xl p-5 border border-white/[0.06] space-y-4">
+          <div className="flex items-center justify-between">
+            <span className="text-white/20 text-[10px] uppercase tracking-widest font-bold">
+              #{member.sort_order}
+              {saving === member.id && <Loader2 size={10} className="text-[#39d353] animate-spin inline ml-2" />}
+            </span>
+            <button onClick={() => remove(member.id)} className="text-white/20 hover:text-red-400 transition-colors">
+              <Trash2 size={14} />
+            </button>
+          </div>
+
+          {/* Photo + fields row */}
+          <div className="flex gap-4 items-start">
+            {/* Avatar / upload */}
+            <div className="relative flex-shrink-0 w-20 h-20">
+              {member.image_url
+                ? <img src={member.image_url} alt={member.name} className="w-20 h-20 rounded-xl object-cover border border-white/[0.06]" onError={e => { e.currentTarget.style.display = 'none' }} />
+                : <div className="w-20 h-20 rounded-xl bg-[#080808] border border-white/[0.06] flex items-center justify-center"><Upload size={16} className="text-white/20" /></div>
+              }
+              <label className={`absolute inset-0 rounded-xl flex items-center justify-center cursor-pointer transition-all ${uploading === member.id ? 'bg-black/60' : 'bg-black/0 hover:bg-black/50'}`}>
+                <input type="file" accept="image/*" className="hidden" disabled={uploading === member.id} onChange={e => { const f = e.target.files?.[0]; if (f) { handleImageUpload(member.id, f); e.target.value = '' } }} />
+                {uploading === member.id
+                  ? <Loader2 size={13} className="text-[#39d353] animate-spin" />
+                  : <Upload size={13} className="text-white opacity-0 hover:opacity-100 transition-opacity" />
+                }
+              </label>
+            </div>
+
+            <div className="flex-1 space-y-3">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-1">Nombre</label>
+                  <input defaultValue={member.name} onBlur={e => update(member.id, 'name', e.target.value)} className={inputCls} />
+                </div>
+                <div>
+                  <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-1">Especialidad</label>
+                  <input defaultValue={member.role} onBlur={e => update(member.id, 'role', e.target.value)} className={inputCls} />
+                </div>
+              </div>
+              <div>
+                <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-1">Disponibilidad</label>
+                <input defaultValue={member.availability} onBlur={e => update(member.id, 'availability', e.target.value)} className={inputCls} placeholder="Activa" />
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-1">Descripción</label>
+            <textarea rows={2} defaultValue={member.description} onBlur={e => update(member.id, 'description', e.target.value)} className={`${inputCls} resize-none`} />
+          </div>
+        </div>
+      ))}
+
+      <button
+        onClick={add}
+        disabled={adding}
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all disabled:opacity-40"
+      >
+        {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Añadir Profesional
+      </button>
+    </div>
+  )
+}
+
+// ─── SchedulesPanel ───────────────────────────────────────
+function SchedulesPanel({ toast }) {
+  const { data: schedules, loading, refetch } = useSupabaseQuery('schedules', { orderBy: 'sort_order' })
+  const [saving, setSaving] = useState(null)
+  const [adding, setAdding] = useState(false)
+
+  const update = async (id, field, value) => {
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    setSaving(id)
+    try {
+      await supabase.from('schedules').update({ [field]: value }).eq('id', id)
+      toast('Horario actualizado')
+    } catch {
+      toast('Error al guardar', 'error')
+    } finally {
+      setSaving(null)
+    }
+  }
+
+  const updateHours = async (id, hoursArr) => {
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    try {
+      await supabase.from('schedules').update({ hours: hoursArr }).eq('id', id)
+      toast('Horas guardadas')
+    } catch {
+      toast('Error al guardar', 'error')
+    }
+  }
+
+  const add = async () => {
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    setAdding(true)
+    await supabase.from('schedules').insert({
+      label: 'Nuevo Horario', days: 'Lunes a Viernes', hours: ['9:00 – 18:00'], is_special: false,
+      sort_order: (schedules?.length || 0) + 1,
+    })
+    toast('Horario añadido')
+    refetch()
+    setAdding(false)
+  }
+
+  const remove = async (id) => {
+    if (!window.confirm('¿Eliminar este horario?')) return
+    if (!supabase) { toast('Supabase no configurado', 'error'); return }
+    await supabase.from('schedules').delete().eq('id', id)
+    toast('Horario eliminado')
+    refetch()
+  }
+
+  if (loading) return <p className="text-white/30 text-sm animate-pulse">Cargando horarios...</p>
+
+  return (
+    <div className="space-y-4 max-w-3xl">
+      {schedules?.map(sched => (
+        <ScheduleRow key={sched.id} sched={sched} saving={saving} onUpdate={update} onUpdateHours={updateHours} onRemove={remove} />
+      ))}
+      <button
+        onClick={add}
+        disabled={adding}
+        className="flex items-center justify-center gap-2 w-full border border-dashed border-white/10 text-white/30 hover:border-[#39d353]/40 hover:text-[#39d353] text-xs uppercase tracking-widest px-5 py-4 rounded-xl transition-all disabled:opacity-40"
+      >
+        {adding ? <Loader2 size={14} className="animate-spin" /> : <Plus size={14} />} Añadir Horario
+      </button>
+    </div>
+  )
+}
+
+function ScheduleRow({ sched, saving, onUpdate, onUpdateHours, onRemove }) {
+  const [hours, setHours] = useState(sched.hours || [])
+
+  const changeHour   = (i, val) => setHours(h => { const n = [...h]; n[i] = val; return n })
+  const addHour      = () => setHours(h => [...h, ''])
+  const removeHour   = (i) => { const next = hours.filter((_, idx) => idx !== i); setHours(next); onUpdateHours(sched.id, next.filter(Boolean)) }
+  const saveHours    = () => onUpdateHours(sched.id, hours.filter(Boolean))
+
+  return (
+    <div className="bg-[#0d0d0d] rounded-2xl p-5 border border-white/[0.06] space-y-4">
+      <div className="flex items-center justify-between">
+        <span className="text-white/20 text-[10px] uppercase tracking-widest font-bold">
+          #{sched.sort_order}
+          {saving === sched.id && <Loader2 size={10} className="text-[#39d353] animate-spin inline ml-2" />}
+        </span>
+        <button onClick={() => onRemove(sched.id)} className="text-white/20 hover:text-red-400 transition-colors"><Trash2 size={14} /></button>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-1">Etiqueta</label>
+          <input defaultValue={sched.label} onBlur={e => onUpdate(sched.id, 'label', e.target.value)} className={inputCls} />
+        </div>
+        <div>
+          <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-1">Días</label>
+          <input defaultValue={sched.days} onBlur={e => onUpdate(sched.id, 'days', e.target.value)} className={inputCls} />
+        </div>
+      </div>
+
+      <div>
+        <label className="block text-[11px] font-semibold uppercase tracking-[0.2em] text-white/30 mb-2">Horas</label>
+        <div className="space-y-2">
+          {hours.map((h, i) => (
+            <div key={i} className="flex gap-2">
+              <input value={h} onChange={e => changeHour(i, e.target.value)} onBlur={saveHours} placeholder="ej: 8:00 – 13:00" className={`${inputCls} flex-1`} />
+              <button type="button" onClick={() => removeHour(i)} className="px-3 text-white/20 hover:text-red-400 transition-colors"><Trash2 size={13} /></button>
+            </div>
+          ))}
+          <button type="button" onClick={addHour} className="flex items-center gap-2 text-white/25 hover:text-[#39d353] text-xs uppercase tracking-widest transition-colors py-2">
+            <Plus size={13} /> Añadir hora
+          </button>
+        </div>
+      </div>
+
+      <label className="flex items-center gap-3 cursor-pointer group">
+        <button
+          type="button"
+          onClick={() => onUpdate(sched.id, 'is_special', !sched.is_special)}
+          className={`w-10 h-5 rounded-full relative transition-colors flex-shrink-0 ${sched.is_special ? 'bg-[#39d353]' : 'bg-white/10'}`}
+          aria-checked={sched.is_special}
+          role="switch"
+        >
+          <span className={`absolute top-0.5 w-4 h-4 bg-white rounded-full transition-all ${sched.is_special ? 'left-5' : 'left-0.5'}`} />
+        </button>
+        <span className="text-white/40 text-sm group-hover:text-white/60 transition-colors">Horario especial (resaltado en verde)</span>
+      </label>
+    </div>
+  )
+}
+
 // ─── Page meta ───────────────────────────────────────────
 const PAGE_META = {
-  content:  { title: 'Textos del Sitio',   desc: 'Edita los textos del Hero y la sección About' },
-  services: { title: 'Servicios',           desc: 'Gestiona las tarjetas del Bento Grid' },
-  plans:    { title: 'Planes & Membresías', desc: 'Edita precios, características y destacados' },
-  carousel: { title: 'Galería',             desc: 'Administra las imágenes del carrusel de fotos' },
+  content:   { title: 'Textos del Sitio',   desc: 'Edita los textos del Hero y la sección About' },
+  services:  { title: 'Servicios',           desc: 'Gestiona las tarjetas del Bento Grid' },
+  plans:     { title: 'Planes & Membresías', desc: 'Edita precios, características y destacados' },
+  carousel:  { title: 'Galería',             desc: 'Administra las imágenes del carrusel de fotos' },
+  team:      { title: 'Equipo',              desc: 'Gestiona los miembros del equipo de profesionales' },
+  schedules: { title: 'Horarios',            desc: 'Configura los horarios de apertura del gimnasio' },
 }
 // ─── AdminDashboard ──────────────────────────────────────
 let _toastId = 0
@@ -586,10 +872,12 @@ export default function AdminDashboard() {
             exit={{    opacity: 0, y: -8  }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
           >
-            {activeTab === 'content'  && <SiteContentPanel toast={toast} />}
-            {activeTab === 'services' && <BentoPanel        toast={toast} />}
-            {activeTab === 'plans'    && <PlansPanel         toast={toast} />}
-            {activeTab === 'carousel' && <CarouselPanel      toast={toast} />}
+            {activeTab === 'content'   && <SiteContentPanel toast={toast} />}
+            {activeTab === 'services'  && <BentoPanel        toast={toast} />}
+            {activeTab === 'plans'     && <PlansPanel         toast={toast} />}
+            {activeTab === 'carousel'  && <CarouselPanel      toast={toast} />}
+            {activeTab === 'team'      && <TeamMembersPanel   toast={toast} />}
+            {activeTab === 'schedules' && <SchedulesPanel     toast={toast} />}
           </motion.div>
         </AnimatePresence>
       </div>

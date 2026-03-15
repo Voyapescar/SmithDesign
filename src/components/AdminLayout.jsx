@@ -1,10 +1,12 @@
-import { Type, Image, CreditCard, LayoutGrid, LogOut, ExternalLink, Dumbbell } from 'lucide-react'
+import { Type, Image, CreditCard, LayoutGrid, LogOut, ExternalLink, Dumbbell, Users, Clock } from 'lucide-react'
 
 const NAV_ITEMS = [
-  { id: 'content',  label: 'Textos',    icon: Type,       desc: 'Hero & About' },
-  { id: 'services', label: 'Servicios', icon: LayoutGrid, desc: 'Bento Grid'   },
-  { id: 'plans',    label: 'Planes',    icon: CreditCard, desc: 'Membresías'   },
-  { id: 'carousel', label: 'Galería',   icon: Image,      desc: 'Carrusel'     },
+  { id: 'content',   label: 'Textos',    icon: Type,       desc: 'Hero & About'      },
+  { id: 'services',  label: 'Servicios', icon: LayoutGrid, desc: 'Bento Grid'         },
+  { id: 'plans',     label: 'Planes',    icon: CreditCard, desc: 'Membresías'         },
+  { id: 'carousel',  label: 'Galería',   icon: Image,      desc: 'Carrusel'           },
+  { id: 'team',      label: 'Equipo',    icon: Users,      desc: 'Profesionales'      },
+  { id: 'schedules', label: 'Horarios',  icon: Clock,      desc: 'Horas de apertura'  },
 ]
 
 export default function AdminLayout({ children, activeTab, onTabChange, onSignOut, email }) {
